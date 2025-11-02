@@ -1,0 +1,17 @@
+version: '3.9'
+
+services:
+  market-notifier:
+    build: .
+    restart: unless-stopped
+    environment:
+      WXPUSHER_APP_TOKEN: ${WXPUSHER_APP_TOKEN:-}
+      WXPUSHER_UIDS: ${WXPUSHER_UIDS:-}
+      SYMBOLS: ${SYMBOLS:-XAUUSD,BTCUSDT,NAS100}
+      WINDOW_SEC: ${WINDOW_SEC:-300}
+      DEDUP_SEC: ${DEDUP_SEC:-600}
+      THRESHOLDS: ${THRESHOLDS:-XAUUSD:0.3;BTCUSDT:1.0;NAS100:0.5}
+      POLL_INTERVAL_SEC: ${POLL_INTERVAL_SEC:-2}
+      DATA_SOURCES: ${DATA_SOURCES:-btc:binance;gold:yahoo;nas100:yahoo}
+    ports:
+      - "8000:8000"
