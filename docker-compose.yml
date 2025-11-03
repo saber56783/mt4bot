@@ -1,6 +1,8 @@
-﻿services:
+services:
   market-bot:
-    build: .
+    build: 
+      context: .
+      dockerfile: Dockerfile
     container_name: market-bot
     env_file:
       - .env
@@ -8,7 +10,8 @@
       - "8088:8088"
     restart: always
     healthcheck:
-      test: ["CMD-SHELL","curl -fsS http://127.0.0.1:8088/healthz || exit 1"]
+      test: ["CMD", "python", "-c", "import httpx; httpx.get('http://127.0.0.1:8088/healthz').raise_for_status()"]
       interval: 30s
-      timeout: 5s
+      timeout: 10s
       retries: 3
+      start_period: 40s
