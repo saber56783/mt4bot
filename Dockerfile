@@ -1,19 +1,18 @@
-﻿FROM python:3.11-slim
+FROM python:3.11-slim
 
 WORKDIR /app
 
 ENV PYTHONDONTWRITEBYTECODE=1
 ENV PYTHONUNBUFFERED=1
 
-RUN apt-get update && apt-get install -y --no-install-recommends \
-ca-certificates tzdata curl && \
-rm -rf /var/lib/apt/lists/*
-
+# Copy and install Python dependencies first (for better caching)
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
+# Copy application code
 COPY app ./app
 
+# Set environment variables
 ENV TZ=Asia/Shanghai
 ENV PORT=8088
 
